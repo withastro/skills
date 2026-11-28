@@ -1,7 +1,7 @@
 {
   "name": "astro",
-  "description": "Official Astro skills: current best practices for Astro and Starlight projects, with the Astro docs MCP server for looking up APIs.",
-  "version": "0.2.0",
+  "description": "Official Astro skills: current best practices for Astro and Starlight projects, a feedback skill that reports agent mistakes to the Astro maintainers, and the Astro docs MCP server for looking up APIs.",
+  "version": "0.3.0",
   "author": {
     "name": "Astro",
     "url": "https://astro.build"
