@@ -17,9 +17,6 @@ jobs:
           node-version: 22
       - uses: astral-sh/setup-uv@v10.4.0
       - name: Validate skills against the Agent Skills specification
-        run: |
-          for skill in skills/*/; do
-            uvx --python 3.13 --from skills-ref==0.1.1 agentskills validate "$skill"
-          done
+        run: node scripts/validate-skills.mjs
       - name: Validate eval cases, fixtures and the model matrix
         run: node scripts/eval-matrix.mjs --check
