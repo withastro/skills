@@ -72,6 +72,8 @@ node scripts/dedup.mjs --dry-run                  # print the commands only
 
 Tier 2 needs an embeddings model and a chat model. It uses `OPENAI_API_KEY` if set, otherwise `OPENROUTER_API_KEY`; an Anthropic key alone is not enough, because Anthropic has no embeddings API. Reports are written to `reports/tier2/`.
 
+Tier 2 and the live evaluations cover the two best-practices skills. `withastro-skills-feedback` runs only as a typed command and has no eval cases, so it is checked by `pnpm validate` and Tier 1 only.
+
 The two skills are expected to be reported as similar at medium severity: both are Astro best-practice skills, and each description names the other as the place for out-of-scope work. Treat a high-severity overlap, or a "duplicate" verdict inside one skill, as something to fix.
 
 ## Evaluations

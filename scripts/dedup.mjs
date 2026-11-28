@@ -8,11 +8,16 @@
 // Anthropic has no embeddings API, so ANTHROPIC_API_KEY alone is not enough.
 // Keys are read from the shell or from .env.local.
 //
+// Only the knowledge skills are checked: those with eval cases in evals/<name>/.
+// A command-only skill such as withastro-skills-feedback is covered by Tier 1
+// alone; name it with --skill to check it anyway.
+//
 // Usage: node scripts/dedup.mjs [--skill <name>] [--dry-run]
 // Reports are written to reports/tier2/.
 
 import { spawnSync } from 'node:child_process';
-import { existsSync, readdirSync } from 'node:fs';
+import { cpSync, existsSync, mkdtempSync, readdirSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fail, loadLocalEnv, providerEnv, root } from './lib/env.mjs';
 
@@ -52,8 +57,9 @@ function providerSettings() {
 }
 
 const skillsDir = join(root, 'skills');
-const skills = readdirSync(skillsDir).filter((name) => existsSync(join(skillsDir, name, 'SKILL.md')));
-if (onlySkill && !skills.includes(onlySkill)) fail(`Unknown skill: ${onlySkill}`);
+const allSkills = readdirSync(skillsDir).filter((name) => existsSync(join(skillsDir, name, 'SKILL.md')));
+const skills = allSkills.filter((name) => existsSync(join(root, 'evals', name, 'cases.json')));
+if (onlySkill && !allSkills.includes(onlySkill)) fail(`Unknown skill: ${onlySkill}`);
 
 const commands = [];
 for (const skill of onlySkill ? [onlySkill] : skills) {
@@ -63,9 +69,13 @@ for (const skill of onlySkill ? [onlySkill] : skills) {
   });
 }
 if (!onlySkill && skills.length > 1) {
+  // The collection scan takes one directory, so give it only the checked skills.
+  const collection = mkdtempSync(join(tmpdir(), 'tier2-collection-'));
+  for (const skill of skills) cpSync(join(skillsDir, skill), join(collection, skill), { recursive: true });
+  process.on('exit', () => rmSync(collection, { recursive: true, force: true }));
   commands.push({
     title: 'overlap between skills',
-    args: ['similarity-check', 'skills', '-r', 'cli,json,html', '-o', join('reports', 'tier2', 'collection')],
+    args: ['similarity-check', collection, '-r', 'cli,json,html', '-o', join('reports', 'tier2', 'collection')],
   });
 }
 
