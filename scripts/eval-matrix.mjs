@@ -491,6 +491,11 @@ function record(skills, entries, summary, text) {
       }
       if (scores.cases < total) problems.push(`${name}: results for ${scores.cases} of ${total} cases`);
       if (scores.scored_trials === 0) problems.push(`${name}: no scored trials`);
+      if (scores.not_run) problems.push(`${name}: ${scores.not_run} trials were refused by the provider or interrupted; run them again first`);
+      for (const arm of ['without_skill', 'with_skill']) {
+        const expected = total * matrix.attempts;
+        if (scores[arm].trials !== expected) problems.push(`${name}: ${scores[arm].trials} ${arm.replace('_', '-')} trials, expected ${expected}`);
+      }
       for (const jobDir of scores.used_jobs) {
         const meta = readJson(`${join(root, jobDir)}.meta.json`);
         if (!meta) problems.push(`${name}: ${jobDir} has no provenance file (run before --record existed)`);
