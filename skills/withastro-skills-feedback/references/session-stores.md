@@ -29,9 +29,13 @@ Where coding agents keep their sessions, and how to select the sessions for one 
 
 ### OpenCode
 
-- Location: a SQLite database at `~/.local/share/opencode/opencode.db` (`$XDG_DATA_HOME/opencode/` if that is set). Open it read-only: `sqlite3 -readonly`.
-- Sessions: `SELECT id, model, version FROM session WHERE directory = '<dir>'`. `model` is JSON with `id` and `providerID`.
-- Content: the `part` table, selected by `session_id`; `data` is JSON. Tool calls have `"type":"tool"`, with the tool name in `tool` and the result in `state` (`state.status` is `error` for a failed call).
+- Location: a SQLite database. `opencode debug paths` prints its path on the `db` line; the default is `~/.local/share/opencode/opencode.db` (`$XDG_DATA_HOME/opencode/` if that is set). Open it read-only: `sqlite3 -readonly`.
+- The schema has changed between releases, and old tables stay in the file after a migration. Run `.tables` first and use the newest pair that has rows:
+  - Current (checked with OpenCode 2.3): sessions in `session_v2`, content in `session_message`.
+  - Older: sessions in `session`, content in `message` and `part`.
+- Sessions: `SELECT id, model, version FROM session_v2 WHERE directory = '<dir>'`. `model` is JSON with `id` and `providerID`. Check the older `session` table the same way; sessions from before the migration may exist only there.
+- Content, current schema: `SELECT type, data FROM session_message WHERE session_id = ? ORDER BY seq`. `type` is `user`, `assistant` or a bookkeeping type to ignore. For `user`, `data` is JSON with `text`. For `assistant`, `data` has `model` (`id`, `providerID`, `variant`) and a `content` array whose items have `type` `text`, `reasoning` or `tool`; a `tool` item has `name` and `state` (`input`, `content`, and `status`, which is `error` for a failed call).
+- Content, older schema: the `part` table, selected by `session_id`; `data` is JSON, and tool calls have `"type":"tool"` with the name in `tool` and the result in `state`.
 
 ### GitHub Copilot CLI
 

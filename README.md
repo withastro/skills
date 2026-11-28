@@ -6,7 +6,7 @@ Official [Agent Skills](https://agentskills.io/) for building with [Astro](https
 | --- | --- |
 | [`astro-best-practices`](skills/astro-best-practices/SKILL.md) | Writing, reviewing and upgrading Astro 7 projects: components and islands, content collections, rendering and routing, actions, sessions, environment variables, Markdown, images |
 | [`starlight-best-practices`](skills/starlight-best-practices/SKILL.md) | Starlight documentation sites: configuration, sidebar, authoring, component overrides, custom pages, theming, i18n, plugins |
-| [`astro-agent-feedback`](skills/astro-agent-feedback/SKILL.md) | Run by hand only. Reviews this project's past agent sessions for Astro and Starlight mistakes and, after you approve the text, files them as one anonymised issue here |
+| [`withastro-skills-feedback`](skills/withastro-skills-feedback/SKILL.md) | Run only as the command `/withastro-skills-feedback`. Reviews this project's past agent sessions for Astro and Starlight mistakes and, after you approve the text, files them as one anonymised issue here |
 
 ## Install
 

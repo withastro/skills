@@ -2,7 +2,7 @@
 
 ## Description
 
-astro-agent-feedback reviews a project's past coding-agent sessions for Astro and Starlight mistakes and, after the user approves the text, files them as one anonymised issue on withastro/skills.
+withastro-skills-feedback reviews a project's past coding-agent sessions for Astro and Starlight mistakes and, after the user approves the text, files them as one anonymised issue on withastro/skills.
 
 This skill is ready for commercial/non-commercial use.
 
@@ -16,7 +16,7 @@ Astro maintainers, through the [withastro/skills](https://github.com/withastro/s
 
 ## Use Case
 
-Developers who use coding agents in an Astro or Starlight project and want to tell the Astro maintainers what those agents got wrong. The skill runs only when the user asks for it by name; it is not meant to load during ordinary work.
+Developers who use coding agents in an Astro or Starlight project and want to tell the Astro maintainers what those agents got wrong. The skill runs only as a command the user types, `/withastro-skills-feedback`. In Claude Code the model cannot start it; in other agents its description tells the model not to.
 
 ## Deployment Geography for Use
 

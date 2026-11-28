@@ -1,7 +1,8 @@
 ---
-name: astro-agent-feedback
-description: Reviews this project's past coding-agent sessions for Astro and Starlight mistakes and files them as one anonymised issue on withastro/skills. Use only when the user explicitly asks for it, for example "send Astro agent feedback" or by running this skill by name. Do not load it for ordinary Astro or Starlight work, for bug reports about Astro itself, or because a build failed.
+name: withastro-skills-feedback
+description: Reviews this project's past coding-agent sessions for Astro and Starlight mistakes and files them as one anonymised issue on withastro/skills. Run it only as a command the user types, `/withastro-skills-feedback`. Do not load it for ordinary Astro or Starlight work, for bug reports about Astro itself, or because a build failed.
 license: MIT
+disable-model-invocation: true
 metadata:
   author: Astro
   version: "0.1.0"
@@ -11,7 +12,7 @@ metadata:
     - feedback
 ---
 
-# Astro Agent Feedback
+# Astro Skills Feedback
 
 ## Purpose
 
