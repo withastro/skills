@@ -12,7 +12,7 @@
     "node": ">=22"
   },
   "scripts": {
-    "validate": "node scripts/validate-skills.mjs",
+    "validate": "for skill in skills/*/; do uvx --python 3.13 --from skills-ref agentskills validate \"$skill\" || exit 1; done",
     "check:tier1": "for skill in skills/*/; do skillevaluator tier1 \"$skill\" --no-llm -o \"reports/tier1/$(basename \"$skill\")\" || exit 1; done",
     "check:tier2": "node scripts/dedup.mjs",
     "check:harness": "for skill in skills/*/; do skillevaluator harness-check \"$skill\"; done",

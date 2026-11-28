@@ -21,7 +21,6 @@ evals/
   results/            recorded results of full runs; written by --record, not by hand
 scripts/
   eval-matrix.mjs     live evals with Harbor (local only)
-  validate-skills.mjs Agent Skills specification check for every skill
   dedup.mjs           SkillEvaluator Tier 2 (local only)
   lib/                shared helpers; lib/tasks.mjs turns cases into Harbor tasks
 mise.toml             pinned tools and tasks
@@ -36,7 +35,7 @@ Generated and ignored: `.eval-tasks/` (Harbor tasks), `.eval-results/` (run resu
 - Add content only when it corrects something agents get wrong. Do not restate what a model already does correctly, and do not copy docs pages; link to them.
 - Keep `SKILL.md` under about 150 lines. Critical rules and the outdated-patterns table stay in `SKILL.md`; detail goes in `references/`.
 - State facts and give the reason. Avoid "ALWAYS" and "NEVER" in capitals, required step sequences for small edits, and templates with hard-coded paths the agent might copy over a project's own layout.
-- Frontmatter uses `name`, `description`, `license` and `metadata` only. The one exception is `disable-model-invocation: true` on a skill that must run only as a typed command; `scripts/validate-skills.mjs` lists the permitted extra fields. Keep `description` under 1,024 characters and write lists in block style.
+- Frontmatter uses `name`, `description`, `license` and `metadata` only. Keep `description` under 1,024 characters and write lists in block style.
 - When a claim changes, update the eval case that covers it in `evals/<name>/cases.json`, or add one. A new case needs a reference solution, and `pnpm eval:verify` must pass for it.
 - A change to `SKILL.md` or `references/` that changes behaviour needs a `metadata.version` bump in the skill and, for the plugin, in `.claude-plugin/plugin.json`.
 

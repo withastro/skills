@@ -16,7 +16,7 @@ Astro maintainers, through the [withastro/skills](https://github.com/withastro/s
 
 ## Use Case
 
-Developers who use coding agents in an Astro or Starlight project and want to tell the Astro maintainers what those agents got wrong. The skill runs only as a command the user types, `/withastro-skills-feedback`. In Claude Code the model cannot start it; in other agents its description tells the model not to.
+Developers who use coding agents in an Astro or Starlight project and want to tell the Astro maintainers what those agents got wrong. The skill is meant to run only as a command the user types, `/withastro-skills-feedback`; its description tells the model not to start it during ordinary work.
 
 ## Deployment Geography for Use
 
