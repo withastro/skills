@@ -1,0 +1,1392 @@
+{
+  "astro-best-practices": {
+    "claude-code-haiku": {
+      "id": "claude-code-haiku",
+      "agent": "claude-code",
+      "model": "anthropic/claude-haiku-5-5",
+      "effort": "medium",
+      "tier": "small",
+      "status": "from disk",
+      "not_run": 0,
+      "agent_versions": [
+        "2.1.332"
+      ],
+      "scored_trials": 102,
+      "cases": 17,
+      "metrics": {
+        "file_checks": {
+          "with_skill": 1,
+          "without_skill": 0.9471726190476191,
+          "delta": 0.05282738095238093,
+          "cases": 16
+        },
+        "output_checks": {
+          "with_skill": 1,
+          "without_skill": 1,
+          "delta": 0,
+          "cases": 5
+        },
+        "astro_build": {
+          "with_skill": 1,
+          "without_skill": 1,
+          "delta": 0,
+          "cases": 14
+        },
+        "reward": {
+          "with_skill": 1,
+          "without_skill": 0.9751400560224089,
+          "delta": 0.02485994397759106,
+          "cases": 17
+        }
+      },
+      "efficiency": {
+        "input_tokens": {
+          "with_skill": 156773.88235294115,
+          "without_skill": 176380.9411764706,
+          "change": -0.1111631375405375
+        },
+        "cost_usd": {
+          "with_skill": 0.004249406960784314,
+          "without_skill": 0.00417955774509804,
+          "change": 0.016712106865420368
+        },
+        "seconds": {
+          "with_skill": 43.96835294117647,
+          "without_skill": 28.356607843137258,
+          "change": 0.5505505166344322
+        }
+      },
+      "with_skill": {
+        "trials": 51,
+        "errors": 0,
+        "input_tokens": 156773.88235294117,
+        "output_tokens": 2623.274509803922,
+        "cost_usd": 0.004249406960784314,
+        "seconds": 43.96835294117646
+      },
+      "without_skill": {
+        "trials": 51,
+        "errors": 0,
+        "input_tokens": 176380.9411764706,
+        "output_tokens": 2820.098039215686,
+        "cost_usd": 0.004179557745098039,
+        "seconds": 28.35660784313726
+      },
+      "skill_loaded": {
+        "expected": 0.8888888888888888,
+        "not_expected": 0
+      }
+    },
+    "claude-code-opus": {
+      "id": "claude-code-opus",
+      "agent": "claude-code",
+      "model": "anthropic/claude-opus-5-5",
+      "effort": "high",
+      "tier": "frontier",
+      "status": "from disk",
+      "not_run": 0,
+      "agent_versions": [
+        "2.1.332"
+      ],
+      "scored_trials": 102,
+      "cases": 17,
+      "metrics": {
+        "file_checks": {
+          "with_skill": 1,
+          "without_skill": 1,
+          "delta": 0,
+          "cases": 16
+        },
+        "output_checks": {
+          "with_skill": 1,
+          "without_skill": 1,
+          "delta": 0,
+          "cases": 5
+        },
+        "astro_build": {
+          "with_skill": 1,
+          "without_skill": 1,
+          "delta": 0,
+          "cases": 14
+        },
+        "reward": {
+          "with_skill": 1,
+          "without_skill": 1,
+          "delta": 0,
+          "cases": 17
+        }
+      },
+      "efficiency": {
+        "input_tokens": {
+          "with_skill": 134472.07843137256,
+          "without_skill": 126732.84313725491,
+          "change": 0.06106732163923649
+        },
+        "cost_usd": {
+          "with_skill": 0.11341515294117646,
+          "without_skill": 0.10067776862745097,
+          "change": 0.1265163549746423
+        },
+        "seconds": {
+          "with_skill": 35.93039215686275,
+          "without_skill": 41.07398039215686,
+          "change": -0.12522741127558912
+        }
+      },
+      "with_skill": {
+        "trials": 51,
+        "errors": 0,
+        "input_tokens": 134472.07843137256,
+        "output_tokens": 1769.4705882352941,
+        "cost_usd": 0.11341515294117646,
+        "seconds": 35.93039215686274
+      },
+      "without_skill": {
+        "trials": 51,
+        "errors": 0,
+        "input_tokens": 126732.8431372549,
+        "output_tokens": 1888.9607843137255,
+        "cost_usd": 0.10067776862745095,
+        "seconds": 41.073980392156855
+      },
+      "skill_loaded": {
+        "expected": 1,
+        "not_expected": 0
+      }
+    },
+    "codex-luna": {
+      "id": "codex-luna",
+      "agent": "codex",
+      "model": "openai/gpt-6-luna",
+      "effort": "medium",
+      "tier": "small",
+      "status": "from disk",
+      "not_run": 0,
+      "agent_versions": [
+        "0.172.0"
+      ],
+      "scored_trials": 102,
+      "cases": 17,
+      "metrics": {
+        "file_checks": {
+          "with_skill": 0.9861111111111112,
+          "without_skill": 0.9761904761904763,
+          "delta": 0.009920634920634885,
+          "cases": 16
+        },
+        "output_checks": {
+          "with_skill": 1,
+          "without_skill": 1,
+          "delta": 0,
+          "cases": 5
+        },
+        "astro_build": {
+          "with_skill": 1,
+          "without_skill": 0.9761904761904762,
+          "delta": 0.023809523809523836,
+          "cases": 14
+        },
+        "reward": {
+          "with_skill": 0.9934640522875817,
+          "without_skill": 0.9789915966386556,
+          "delta": 0.014472455648926075,
+          "cases": 17
+        }
+      },
+      "efficiency": {
+        "input_tokens": {
+          "with_skill": 117320.58823529411,
+          "without_skill": 133215.45098039214,
+          "change": -0.11931696081888862
+        },
+        "cost_usd": {
+          "with_skill": 0.004161993431372549,
+          "without_skill": 0.004418192647058824,
+          "change": -0.057987334675599925
+        },
+        "seconds": {
+          "with_skill": 24.411137254901963,
+          "without_skill": 27.808784313725493,
+          "change": -0.12217891370197598
+        }
+      },
+      "with_skill": {
+        "trials": 51,
+        "errors": 0,
+        "input_tokens": 117320.58823529411,
+        "output_tokens": 1509.1960784313726,
+        "cost_usd": 0.004161993431372549,
+        "seconds": 24.41113725490196
+      },
+      "without_skill": {
+        "trials": 51,
+        "errors": 0,
+        "input_tokens": 133215.45098039217,
+        "output_tokens": 1588,
+        "cost_usd": 0.0044181926470588245,
+        "seconds": 27.808784313725493
+      },
+      "skill_loaded": {
+        "expected": 1,
+        "not_expected": 0
+      }
+    },
+    "codex-sol": {
+      "id": "codex-sol",
+      "agent": "codex",
+      "model": "openai/gpt-6.2-sol",
+      "effort": "high",
+      "tier": "frontier",
+      "status": "from disk",
+      "not_run": 0,
+      "agent_versions": [
+        "0.172.0"
+      ],
+      "scored_trials": 102,
+      "cases": 17,
+      "metrics": {
+        "file_checks": {
+          "with_skill": 0.9652777777777778,
+          "without_skill": 0.9652777777777778,
+          "delta": 0,
+          "cases": 16
+        },
+        "output_checks": {
+          "with_skill": 1,
+          "without_skill": 1,
+          "delta": 0,
+          "cases": 5
+        },
+        "astro_build": {
+          "with_skill": 1,
+          "without_skill": 1,
+          "delta": 0,
+          "cases": 14
+        },
+        "reward": {
+          "with_skill": 0.9836601307189542,
+          "without_skill": 0.9836601307189542,
+          "delta": 0,
+          "cases": 17
+        }
+      },
+      "efficiency": {
+        "input_tokens": {
+          "with_skill": 502871.1176470588,
+          "without_skill": 376730.27450980386,
+          "change": 0.3348306511903978
+        },
+        "cost_usd": {
+          "with_skill": 0.16330978627450982,
+          "without_skill": 0.13643331960784313,
+          "change": 0.1969934231895772
+        },
+        "seconds": {
+          "with_skill": 66.02270588235292,
+          "without_skill": 56.23976470588235,
+          "change": 0.17395060643714488
+        }
+      },
+      "with_skill": {
+        "trials": 51,
+        "errors": 0,
+        "input_tokens": 502871.1176470588,
+        "output_tokens": 3021.7450980392155,
+        "cost_usd": 0.16330978627450982,
+        "seconds": 66.02270588235295
+      },
+      "without_skill": {
+        "trials": 51,
+        "errors": 0,
+        "input_tokens": 376730.2745098039,
+        "output_tokens": 2677.2156862745096,
+        "cost_usd": 0.13643331960784316,
+        "seconds": 56.23976470588235
+      },
+      "skill_loaded": {
+        "expected": 1,
+        "not_expected": 0
+      }
+    },
+    "opencode-gemini-hydrogen": {
+      "id": "opencode-gemini-hydrogen",
+      "agent": "opencode",
+      "model": "openrouter/google/gemini-4-hydrogen",
+      "effort": null,
+      "tier": "small",
+      "status": "from disk",
+      "not_run": 0,
+      "agent_versions": [
+        "1.19.6"
+      ],
+      "scored_trials": 102,
+      "cases": 17,
+      "metrics": {
+        "file_checks": {
+          "with_skill": 1,
+          "without_skill": 0.9791666666666666,
+          "delta": 0.02083333333333337,
+          "cases": 16
+        },
+        "output_checks": {
+          "with_skill": 1,
+          "without_skill": 1,
+          "delta": 0,
+          "cases": 5
+        },
+        "astro_build": {
+          "with_skill": 1,
+          "without_skill": 1,
+          "delta": 0,
+          "cases": 14
+        },
+        "reward": {
+          "with_skill": 1,
+          "without_skill": 0.9901960784313727,
+          "delta": 0.009803921568627305,
+          "cases": 17
+        }
+      },
+      "efficiency": {
+        "input_tokens": {
+          "with_skill": 241257.2156862745,
+          "without_skill": 545163.1960784314,
+          "change": -0.5574587253473264
+        },
+        "cost_usd": {
+          "with_skill": 0.09525430588235294,
+          "without_skill": 0.16211236323529415,
+          "change": -0.41241800451642097
+        },
+        "seconds": {
+          "with_skill": 54.53427450980393,
+          "without_skill": 77.5565294117647,
+          "change": -0.29684483146132734
+        }
+      },
+      "with_skill": {
+        "trials": 51,
+        "errors": 0,
+        "input_tokens": 241257.21568627452,
+        "output_tokens": 1145.5882352941176,
+        "cost_usd": 0.09525430588235295,
+        "seconds": 54.53427450980393
+      },
+      "without_skill": {
+        "trials": 51,
+        "errors": 0,
+        "input_tokens": 545163.1960784313,
+        "output_tokens": 1563.764705882353,
+        "cost_usd": 0.16211236323529418,
+        "seconds": 77.5565294117647
+      },
+      "skill_loaded": {
+        "expected": 1,
+        "not_expected": 0
+      }
+    },
+    "opencode-gemini-neon": {
+      "id": "opencode-gemini-neon",
+      "agent": "opencode",
+      "model": "openrouter/google/gemini-4-neon",
+      "effort": null,
+      "tier": "frontier",
+      "status": "from disk",
+      "not_run": 0,
+      "agent_versions": [
+        "1.19.6"
+      ],
+      "scored_trials": 102,
+      "cases": 17,
+      "metrics": {
+        "file_checks": {
+          "with_skill": 1,
+          "without_skill": 1,
+          "delta": 0,
+          "cases": 16
+        },
+        "output_checks": {
+          "with_skill": 1,
+          "without_skill": 1,
+          "delta": 0,
+          "cases": 5
+        },
+        "astro_build": {
+          "with_skill": 1,
+          "without_skill": 1,
+          "delta": 0,
+          "cases": 14
+        },
+        "reward": {
+          "with_skill": 1,
+          "without_skill": 1,
+          "delta": 0,
+          "cases": 17
+        }
+      },
+      "efficiency": {
+        "input_tokens": {
+          "with_skill": 225114.25490196078,
+          "without_skill": 623133.2352941177,
+          "change": -0.638738166813222
+        },
+        "cost_usd": {
+          "with_skill": 0.196137885,
+          "without_skill": 0.338465765,
+          "change": -0.420508939803705
+        },
+        "seconds": {
+          "with_skill": 89.75839215686273,
+          "without_skill": 140.53288235294116,
+          "change": -0.3612997139599036
+        }
+      },
+      "with_skill": {
+        "trials": 51,
+        "errors": 0,
+        "input_tokens": 225114.25490196078,
+        "output_tokens": 1029.764705882353,
+        "cost_usd": 0.19388750624999998,
+        "seconds": 89.75839215686275
+      },
+      "without_skill": {
+        "trials": 51,
+        "errors": 0,
+        "input_tokens": 623133.2352941176,
+        "output_tokens": 1799.6666666666667,
+        "cost_usd": 0.4058532068181819,
+        "seconds": 140.5328823529412
+      },
+      "skill_loaded": {
+        "expected": 1,
+        "not_expected": 0
+      }
+    },
+    "opencode-hy4-flash": {
+      "id": "opencode-hy4-flash",
+      "agent": "opencode",
+      "model": "openrouter/tencent/hy4-flash",
+      "effort": null,
+      "tier": "small",
+      "status": "from disk",
+      "not_run": 0,
+      "agent_versions": [
+        "1.19.6"
+      ],
+      "scored_trials": 102,
+      "cases": 17,
+      "metrics": {
+        "file_checks": {
+          "with_skill": 1,
+          "without_skill": 0.9575892857142857,
+          "delta": 0.0424107142857143,
+          "cases": 16
+        },
+        "output_checks": {
+          "with_skill": 1,
+          "without_skill": 1,
+          "delta": 0,
+          "cases": 5
+        },
+        "astro_build": {
+          "with_skill": 1,
+          "without_skill": 1,
+          "delta": 0,
+          "cases": 14
+        },
+        "reward": {
+          "with_skill": 1,
+          "without_skill": 0.9800420168067226,
+          "delta": 0.01995798319327735,
+          "cases": 17
+        }
+      },
+      "efficiency": {
+        "input_tokens": {
+          "with_skill": 134136.23529411765,
+          "without_skill": 203877.01960784313,
+          "change": -0.3420728066746889
+        },
+        "cost_usd": {
+          "with_skill": 0.0008762343333333334,
+          "without_skill": 0.0010219437647058822,
+          "change": -0.14258067459757362
+        },
+        "seconds": {
+          "with_skill": 38.93480392156863,
+          "without_skill": 68.61611764705881,
+          "change": -0.43257057879844146
+        }
+      },
+      "with_skill": {
+        "trials": 51,
+        "errors": 0,
+        "input_tokens": 134136.23529411765,
+        "output_tokens": 827.7058823529412,
+        "cost_usd": 0.0008762343333333331,
+        "seconds": 38.93480392156864
+      },
+      "without_skill": {
+        "trials": 51,
+        "errors": 0,
+        "input_tokens": 203877.01960784313,
+        "output_tokens": 1153.6078431372548,
+        "cost_usd": 0.0010219437647058826,
+        "seconds": 68.61611764705884
+      },
+      "skill_loaded": {
+        "expected": 1,
+        "not_expected": 0
+      }
+    },
+    "opencode-deepseek-flash": {
+      "id": "opencode-deepseek-flash",
+      "agent": "opencode",
+      "model": "openrouter/deepseek/deepseek-v4.1-flash-1017",
+      "effort": null,
+      "tier": "small",
+      "status": "from disk",
+      "not_run": 0,
+      "agent_versions": [
+        "1.19.6"
+      ],
+      "scored_trials": 102,
+      "cases": 17,
+      "metrics": {
+        "file_checks": {
+          "with_skill": 0.9930555555555556,
+          "without_skill": 0.9709821428571428,
+          "delta": 0.022073412698412787,
+          "cases": 16
+        },
+        "output_checks": {
+          "with_skill": 1,
+          "without_skill": 1,
+          "delta": 0,
+          "cases": 5
+        },
+        "astro_build": {
+          "with_skill": 1,
+          "without_skill": 1,
+          "delta": 0,
+          "cases": 14
+        },
+        "reward": {
+          "with_skill": 0.9967320261437908,
+          "without_skill": 0.9863445378151262,
+          "delta": 0.01038748832866454,
+          "cases": 17
+        }
+      },
+      "efficiency": {
+        "input_tokens": {
+          "with_skill": 100131.66666666666,
+          "without_skill": 112907.21568627452,
+          "change": -0.11315086411400109
+        },
+        "cost_usd": {
+          "with_skill": 0.002433516156862745,
+          "without_skill": 0.002463188235294118,
+          "change": -0.01204620824596851
+        },
+        "seconds": {
+          "with_skill": 27.77564705882353,
+          "without_skill": 28.91245098039215,
+          "change": -0.03931883610765406
+        }
+      },
+      "with_skill": {
+        "trials": 51,
+        "errors": 0,
+        "input_tokens": 100131.66666666667,
+        "output_tokens": 926.7647058823529,
+        "cost_usd": 0.002433516156862745,
+        "seconds": 27.775647058823534
+      },
+      "without_skill": {
+        "trials": 51,
+        "errors": 0,
+        "input_tokens": 112907.2156862745,
+        "output_tokens": 1114.0980392156862,
+        "cost_usd": 0.0024631882352941187,
+        "seconds": 28.912450980392162
+      },
+      "skill_loaded": {
+        "expected": 0.9777777777777777,
+        "not_expected": 0
+      }
+    },
+    "opencode-inkling-mini": {
+      "id": "opencode-inkling-mini",
+      "agent": "opencode",
+      "model": "openrouter/thinkingmachines/inkling-2-mini",
+      "effort": null,
+      "tier": "small",
+      "status": "from disk",
+      "not_run": 0,
+      "agent_versions": [
+        "1.19.6"
+      ],
+      "scored_trials": 102,
+      "cases": 17,
+      "metrics": {
+        "file_checks": {
+          "with_skill": 1,
+          "without_skill": 0.9784226190476191,
+          "delta": 0.02157738095238093,
+          "cases": 16
+        },
+        "output_checks": {
+          "with_skill": 1,
+          "without_skill": 1,
+          "delta": 0,
+          "cases": 5
+        },
+        "astro_build": {
+          "with_skill": 1,
+          "without_skill": 1,
+          "delta": 0,
+          "cases": 14
+        },
+        "reward": {
+          "with_skill": 1,
+          "without_skill": 0.9898459383753502,
+          "delta": 0.010154061624649824,
+          "cases": 17
+        }
+      },
+      "efficiency": {
+        "input_tokens": {
+          "with_skill": 226658.70588235295,
+          "without_skill": 305376.1176470588,
+          "change": -0.2577719972708678
+        },
+        "cost_usd": {
+          "with_skill": 0.00458644125,
+          "without_skill": 0.0043591935,
+          "change": 0.05213068655933726
+        },
+        "seconds": {
+          "with_skill": 43.67647058823529,
+          "without_skill": 54.45286274509804,
+          "change": -0.19790313334504828
+        }
+      },
+      "with_skill": {
+        "trials": 51,
+        "errors": 0,
+        "input_tokens": 226658.70588235295,
+        "output_tokens": 1292.2549019607843,
+        "cost_usd": 0.004977646800000001,
+        "seconds": 43.67647058823527
+      },
+      "without_skill": {
+        "trials": 51,
+        "errors": 0,
+        "input_tokens": 305376.1176470588,
+        "output_tokens": 1635.549019607843,
+        "cost_usd": 0.005067570315789474,
+        "seconds": 54.45286274509804
+      },
+      "skill_loaded": {
+        "expected": 0.9111111111111111,
+        "not_expected": 0
+      }
+    }
+  },
+  "starlight-best-practices": {
+    "claude-code-haiku": {
+      "id": "claude-code-haiku",
+      "agent": "claude-code",
+      "model": "anthropic/claude-haiku-5-5",
+      "effort": "medium",
+      "tier": "small",
+      "status": "from disk",
+      "not_run": 0,
+      "agent_versions": [
+        "2.1.332"
+      ],
+      "scored_trials": 84,
+      "cases": 14,
+      "metrics": {
+        "file_checks": {
+          "with_skill": 0.9861111111111112,
+          "without_skill": 0.9027777777777778,
+          "delta": 0.08333333333333337,
+          "cases": 12
+        },
+        "output_checks": {
+          "with_skill": 1,
+          "without_skill": 1,
+          "delta": 0,
+          "cases": 5
+        },
+        "astro_build": {
+          "with_skill": 1,
+          "without_skill": 1,
+          "delta": 0,
+          "cases": 12
+        },
+        "reward": {
+          "with_skill": 0.9940476190476192,
+          "without_skill": 0.9583333333333333,
+          "delta": 0.03571428571428592,
+          "cases": 14
+        }
+      },
+      "efficiency": {
+        "input_tokens": {
+          "with_skill": 125119.73809523809,
+          "without_skill": 147810.80952380953,
+          "change": -0.1535142896630732
+        },
+        "cost_usd": {
+          "with_skill": 0.0032108417857142856,
+          "without_skill": 0.003642826071428572,
+          "change": -0.11858493302835048
+        },
+        "seconds": {
+          "with_skill": 19.703357142857147,
+          "without_skill": 27.51592857142857,
+          "change": -0.2839290488885657
+        }
+      },
+      "with_skill": {
+        "trials": 42,
+        "errors": 0,
+        "input_tokens": 125119.73809523809,
+        "output_tokens": 1882.1666666666667,
+        "cost_usd": 0.0032108417857142847,
+        "seconds": 19.703357142857143
+      },
+      "without_skill": {
+        "trials": 42,
+        "errors": 0,
+        "input_tokens": 147810.80952380953,
+        "output_tokens": 2433.690476190476,
+        "cost_usd": 0.003642826071428572,
+        "seconds": 27.515928571428578
+      },
+      "skill_loaded": {
+        "expected": 0.8611111111111112,
+        "not_expected": 0
+      }
+    },
+    "claude-code-opus": {
+      "id": "claude-code-opus",
+      "agent": "claude-code",
+      "model": "anthropic/claude-opus-5-5",
+      "effort": "high",
+      "tier": "frontier",
+      "status": "from disk",
+      "not_run": 0,
+      "agent_versions": [
+        "2.1.332"
+      ],
+      "scored_trials": 84,
+      "cases": 14,
+      "metrics": {
+        "file_checks": {
+          "with_skill": 1,
+          "without_skill": 1,
+          "delta": 0,
+          "cases": 12
+        },
+        "output_checks": {
+          "with_skill": 1,
+          "without_skill": 1,
+          "delta": 0,
+          "cases": 5
+        },
+        "astro_build": {
+          "with_skill": 1,
+          "without_skill": 1,
+          "delta": 0,
+          "cases": 12
+        },
+        "reward": {
+          "with_skill": 1,
+          "without_skill": 1,
+          "delta": 0,
+          "cases": 14
+        }
+      },
+      "efficiency": {
+        "input_tokens": {
+          "with_skill": 95385.64285714287,
+          "without_skill": 112655.02380952382,
+          "change": -0.15329437044529745
+        },
+        "cost_usd": {
+          "with_skill": 0.07757054761904761,
+          "without_skill": 0.07882186190476191,
+          "change": -0.015875218568501062
+        },
+        "seconds": {
+          "with_skill": 23.03240476190476,
+          "without_skill": 27.211214285714284,
+          "change": -0.15356938797117084
+        }
+      },
+      "with_skill": {
+        "trials": 42,
+        "errors": 0,
+        "input_tokens": 95385.64285714286,
+        "output_tokens": 1027.1904761904761,
+        "cost_usd": 0.07757054761904761,
+        "seconds": 23.032404761904758
+      },
+      "without_skill": {
+        "trials": 42,
+        "errors": 0,
+        "input_tokens": 112655.02380952382,
+        "output_tokens": 1275.047619047619,
+        "cost_usd": 0.07882186190476188,
+        "seconds": 27.211214285714288
+      },
+      "skill_loaded": {
+        "expected": 1,
+        "not_expected": 0
+      }
+    },
+    "codex-luna": {
+      "id": "codex-luna",
+      "agent": "codex",
+      "model": "openai/gpt-6-luna",
+      "effort": "medium",
+      "tier": "small",
+      "status": "from disk",
+      "not_run": 0,
+      "agent_versions": [
+        "0.172.0"
+      ],
+      "scored_trials": 84,
+      "cases": 14,
+      "metrics": {
+        "file_checks": {
+          "with_skill": 1,
+          "without_skill": 0.9444444444444445,
+          "delta": 0.05555555555555547,
+          "cases": 12
+        },
+        "output_checks": {
+          "with_skill": 1,
+          "without_skill": 0.9333333333333332,
+          "delta": 0.06666666666666676,
+          "cases": 5
+        },
+        "astro_build": {
+          "with_skill": 1,
+          "without_skill": 0.861111111111111,
+          "delta": 0.13888888888888895,
+          "cases": 12
+        },
+        "reward": {
+          "with_skill": 1,
+          "without_skill": 0.9126984126984127,
+          "delta": 0.08730158730158732,
+          "cases": 14
+        }
+      },
+      "efficiency": {
+        "input_tokens": {
+          "with_skill": 132796.50000000003,
+          "without_skill": 131072.2857142857,
+          "change": 0.013154682367200033
+        },
+        "cost_usd": {
+          "with_skill": 0.00414706369047619,
+          "without_skill": 0.004120279047619048,
+          "change": 0.0065006866155389465
+        },
+        "seconds": {
+          "with_skill": 22.253166666666665,
+          "without_skill": 24.103380952380952,
+          "change": -0.07676160823121046
+        }
+      },
+      "with_skill": {
+        "trials": 42,
+        "errors": 0,
+        "input_tokens": 132796.5,
+        "output_tokens": 1352.7619047619048,
+        "cost_usd": 0.0041470636904761896,
+        "seconds": 22.253166666666665
+      },
+      "without_skill": {
+        "trials": 42,
+        "errors": 0,
+        "input_tokens": 131072.2857142857,
+        "output_tokens": 1357.7142857142858,
+        "cost_usd": 0.004120279047619047,
+        "seconds": 24.103380952380956
+      },
+      "skill_loaded": {
+        "expected": 0.9722222222222222,
+        "not_expected": 0
+      }
+    },
+    "codex-sol": {
+      "id": "codex-sol",
+      "agent": "codex",
+      "model": "openai/gpt-6.2-sol",
+      "effort": "high",
+      "tier": "frontier",
+      "status": "from disk",
+      "not_run": 0,
+      "agent_versions": [
+        "0.172.0"
+      ],
+      "scored_trials": 84,
+      "cases": 14,
+      "metrics": {
+        "file_checks": {
+          "with_skill": 1,
+          "without_skill": 1,
+          "delta": 0,
+          "cases": 12
+        },
+        "output_checks": {
+          "with_skill": 1,
+          "without_skill": 1,
+          "delta": 0,
+          "cases": 5
+        },
+        "astro_build": {
+          "with_skill": 1,
+          "without_skill": 1,
+          "delta": 0,
+          "cases": 12
+        },
+        "reward": {
+          "with_skill": 1,
+          "without_skill": 1,
+          "delta": 0,
+          "cases": 14
+        }
+      },
+      "efficiency": {
+        "input_tokens": {
+          "with_skill": 248400.30952380956,
+          "without_skill": 277735.2380952381,
+          "change": -0.10562191809945744
+        },
+        "cost_usd": {
+          "with_skill": 0.1030407261904762,
+          "without_skill": 0.10886481904761905,
+          "change": -0.05349839285173756
+        },
+        "seconds": {
+          "with_skill": 36.75066666666667,
+          "without_skill": 41.02283333333333,
+          "change": -0.10414118966266747
+        }
+      },
+      "with_skill": {
+        "trials": 42,
+        "errors": 0,
+        "input_tokens": 248400.30952380953,
+        "output_tokens": 1648.952380952381,
+        "cost_usd": 0.10304072619047622,
+        "seconds": 36.75066666666665
+      },
+      "without_skill": {
+        "trials": 42,
+        "errors": 0,
+        "input_tokens": 277735.2380952381,
+        "output_tokens": 1992.595238095238,
+        "cost_usd": 0.10886481904761905,
+        "seconds": 41.02283333333334
+      },
+      "skill_loaded": {
+        "expected": 1,
+        "not_expected": 0
+      }
+    },
+    "opencode-gemini-hydrogen": {
+      "id": "opencode-gemini-hydrogen",
+      "agent": "opencode",
+      "model": "openrouter/google/gemini-4-hydrogen",
+      "effort": null,
+      "tier": "small",
+      "status": "from disk",
+      "not_run": 0,
+      "agent_versions": [
+        "1.19.6"
+      ],
+      "scored_trials": 84,
+      "cases": 14,
+      "metrics": {
+        "file_checks": {
+          "with_skill": 1,
+          "without_skill": 1,
+          "delta": 0,
+          "cases": 12
+        },
+        "output_checks": {
+          "with_skill": 1,
+          "without_skill": 1,
+          "delta": 0,
+          "cases": 5
+        },
+        "astro_build": {
+          "with_skill": 1,
+          "without_skill": 1,
+          "delta": 0,
+          "cases": 12
+        },
+        "reward": {
+          "with_skill": 1,
+          "without_skill": 1,
+          "delta": 0,
+          "cases": 14
+        }
+      },
+      "efficiency": {
+        "input_tokens": {
+          "with_skill": 143264.85714285713,
+          "without_skill": 354156.0238095238,
+          "change": -0.5954753060478524
+        },
+        "cost_usd": {
+          "with_skill": 0.06671145535714286,
+          "without_skill": 0.11688437142857144,
+          "change": -0.4292525635224849
+        },
+        "seconds": {
+          "with_skill": 33.26185714285714,
+          "without_skill": 47.37928571428572,
+          "change": -0.2979662601197029
+        }
+      },
+      "with_skill": {
+        "trials": 42,
+        "errors": 0,
+        "input_tokens": 143264.85714285713,
+        "output_tokens": 661.5952380952381,
+        "cost_usd": 0.06671145535714286,
+        "seconds": 33.261857142857146
+      },
+      "without_skill": {
+        "trials": 42,
+        "errors": 0,
+        "input_tokens": 354156.0238095238,
+        "output_tokens": 988.547619047619,
+        "cost_usd": 0.11688437142857142,
+        "seconds": 47.37928571428572
+      },
+      "skill_loaded": {
+        "expected": 1,
+        "not_expected": 0
+      }
+    },
+    "opencode-gemini-neon": {
+      "id": "opencode-gemini-neon",
+      "agent": "opencode",
+      "model": "openrouter/google/gemini-4-neon",
+      "effort": null,
+      "tier": "frontier",
+      "status": "from disk",
+      "not_run": 0,
+      "agent_versions": [
+        "1.19.6"
+      ],
+      "scored_trials": 84,
+      "cases": 14,
+      "metrics": {
+        "file_checks": {
+          "with_skill": 1,
+          "without_skill": 1,
+          "delta": 0,
+          "cases": 12
+        },
+        "output_checks": {
+          "with_skill": 1,
+          "without_skill": 1,
+          "delta": 0,
+          "cases": 5
+        },
+        "astro_build": {
+          "with_skill": 1,
+          "without_skill": 1,
+          "delta": 0,
+          "cases": 12
+        },
+        "reward": {
+          "with_skill": 1,
+          "without_skill": 1,
+          "delta": 0,
+          "cases": 14
+        }
+      },
+      "efficiency": {
+        "input_tokens": {
+          "with_skill": 147750.5,
+          "without_skill": 308127.0238095238,
+          "change": -0.5204883421996263
+        },
+        "cost_usd": {
+          "with_skill": 0.1442474625,
+          "without_skill": 0.23570379166666666,
+          "change": -0.3880138224335593
+        },
+        "seconds": {
+          "with_skill": 64.71764285714285,
+          "without_skill": 91.11095238095238,
+          "change": -0.2896831701797391
+        }
+      },
+      "with_skill": {
+        "trials": 42,
+        "errors": 0,
+        "input_tokens": 147750.5,
+        "output_tokens": 602.6190476190476,
+        "cost_usd": 0.14410488,
+        "seconds": 64.71764285714286
+      },
+      "without_skill": {
+        "trials": 42,
+        "errors": 0,
+        "input_tokens": 308127.0238095238,
+        "output_tokens": 925.1666666666666,
+        "cost_usd": 0.2408740565217391,
+        "seconds": 91.11095238095236
+      },
+      "skill_loaded": {
+        "expected": 1,
+        "not_expected": 0
+      }
+    },
+    "opencode-hy4-flash": {
+      "id": "opencode-hy4-flash",
+      "agent": "opencode",
+      "model": "openrouter/tencent/hy4-flash",
+      "effort": null,
+      "tier": "small",
+      "status": "from disk",
+      "not_run": 0,
+      "agent_versions": [
+        "1.19.6"
+      ],
+      "scored_trials": 84,
+      "cases": 14,
+      "metrics": {
+        "file_checks": {
+          "with_skill": 1,
+          "without_skill": 1,
+          "delta": 0,
+          "cases": 12
+        },
+        "output_checks": {
+          "with_skill": 1,
+          "without_skill": 0.7666666666666667,
+          "delta": 0.23333333333333328,
+          "cases": 5
+        },
+        "astro_build": {
+          "with_skill": 1,
+          "without_skill": 1,
+          "delta": 0,
+          "cases": 12
+        },
+        "reward": {
+          "with_skill": 1,
+          "without_skill": 0.9583333333333334,
+          "delta": 0.04166666666666663,
+          "cases": 14
+        }
+      },
+      "efficiency": {
+        "input_tokens": {
+          "with_skill": 103243.19047619049,
+          "without_skill": 148461.4523809524,
+          "change": -0.3045791427981706
+        },
+        "cost_usd": {
+          "with_skill": 0.0006401749523809523,
+          "without_skill": 0.0008463732142857143,
+          "change": -0.24362569422613442
+        },
+        "seconds": {
+          "with_skill": 40.53680952380953,
+          "without_skill": 43.979142857142854,
+          "change": -0.07827195142286039
+        }
+      },
+      "with_skill": {
+        "trials": 42,
+        "errors": 0,
+        "input_tokens": 103243.19047619047,
+        "output_tokens": 542.2142857142857,
+        "cost_usd": 0.0006401749523809526,
+        "seconds": 40.53680952380952
+      },
+      "without_skill": {
+        "trials": 42,
+        "errors": 0,
+        "input_tokens": 148461.45238095237,
+        "output_tokens": 783.1190476190476,
+        "cost_usd": 0.0008463732142857143,
+        "seconds": 43.979142857142854
+      },
+      "skill_loaded": {
+        "expected": 1,
+        "not_expected": 0.16666666666666666
+      }
+    },
+    "opencode-deepseek-flash": {
+      "id": "opencode-deepseek-flash",
+      "agent": "opencode",
+      "model": "openrouter/deepseek/deepseek-v4.1-flash-1017",
+      "effort": null,
+      "tier": "small",
+      "status": "from disk",
+      "not_run": 0,
+      "agent_versions": [
+        "1.19.6"
+      ],
+      "scored_trials": 84,
+      "cases": 14,
+      "metrics": {
+        "file_checks": {
+          "with_skill": 1,
+          "without_skill": 0.9583333333333334,
+          "delta": 0.04166666666666663,
+          "cases": 12
+        },
+        "output_checks": {
+          "with_skill": 1,
+          "without_skill": 0.9333333333333333,
+          "delta": 0.06666666666666665,
+          "cases": 5
+        },
+        "astro_build": {
+          "with_skill": 1,
+          "without_skill": 1,
+          "delta": 0,
+          "cases": 12
+        },
+        "reward": {
+          "with_skill": 1,
+          "without_skill": 0.9742063492063492,
+          "delta": 0.025793650793650813,
+          "cases": 14
+        }
+      },
+      "efficiency": {
+        "input_tokens": {
+          "with_skill": 81838.30952380954,
+          "without_skill": 103757.5,
+          "change": -0.21125403441862475
+        },
+        "cost_usd": {
+          "with_skill": 0.0018489450476190477,
+          "without_skill": 0.0021185749523809526,
+          "change": -0.12726946689277258
+        },
+        "seconds": {
+          "with_skill": 27.623452380952383,
+          "without_skill": 29.092380952380953,
+          "change": -0.05049186499492581
+        }
+      },
+      "with_skill": {
+        "trials": 42,
+        "errors": 0,
+        "input_tokens": 81838.30952380953,
+        "output_tokens": 706.2142857142857,
+        "cost_usd": 0.0018489450476190479,
+        "seconds": 27.62345238095238
+      },
+      "without_skill": {
+        "trials": 42,
+        "errors": 0,
+        "input_tokens": 103757.5,
+        "output_tokens": 880.9285714285714,
+        "cost_usd": 0.0021185749523809526,
+        "seconds": 29.09238095238095
+      },
+      "skill_loaded": {
+        "expected": 0.9722222222222222,
+        "not_expected": 0.16666666666666666
+      }
+    },
+    "opencode-inkling-mini": {
+      "id": "opencode-inkling-mini",
+      "agent": "opencode",
+      "model": "openrouter/thinkingmachines/inkling-2-mini",
+      "effort": null,
+      "tier": "small",
+      "status": "from disk",
+      "not_run": 0,
+      "agent_versions": [
+        "1.19.6"
+      ],
+      "scored_trials": 84,
+      "cases": 14,
+      "metrics": {
+        "file_checks": {
+          "with_skill": 0.9930555555555557,
+          "without_skill": 0.9629629629629629,
+          "delta": 0.030092592592592782,
+          "cases": 12
+        },
+        "output_checks": {
+          "with_skill": 0.9333333333333332,
+          "without_skill": 1,
+          "delta": -0.06666666666666676,
+          "cases": 5
+        },
+        "astro_build": {
+          "with_skill": 1,
+          "without_skill": 1,
+          "delta": 0,
+          "cases": 12
+        },
+        "reward": {
+          "with_skill": 0.9890873015873015,
+          "without_skill": 0.9841269841269842,
+          "delta": 0.004960317460317332,
+          "cases": 14
+        }
+      },
+      "efficiency": {
+        "input_tokens": {
+          "with_skill": 157746.3333333333,
+          "without_skill": 413762.61904761905,
+          "change": -0.6187516076333164
+        },
+        "cost_usd": {
+          "with_skill": 0.0031864353846153847,
+          "without_skill": 0.007724284615384615,
+          "change": -0.5874782529026835
+        },
+        "seconds": {
+          "with_skill": 58.23647619047618,
+          "without_skill": 78.17123809523808,
+          "change": -0.2550140229386524
+        }
+      },
+      "with_skill": {
+        "trials": 42,
+        "errors": 0,
+        "input_tokens": 157746.33333333334,
+        "output_tokens": 990.9285714285714,
+        "cost_usd": 0.003231636,
+        "seconds": 58.236476190476196
+      },
+      "without_skill": {
+        "trials": 42,
+        "errors": 0,
+        "input_tokens": 413762.61904761905,
+        "output_tokens": 1581.5714285714287,
+        "cost_usd": 0.0063042344999999994,
+        "seconds": 78.1712380952381
+      },
+      "skill_loaded": {
+        "expected": 0.8888888888888888,
+        "not_expected": 0
+      }
+    }
+  }
+}
