@@ -29,8 +29,6 @@ const { title } = Astro.props;
     </main>
 
     <script>
-      // With the client router, this script runs once. Set the menu up again
-      // after every navigation.
       document.addEventListener('astro:page-load', () => {
         const toggle = document.querySelector('.menu-toggle');
         const nav = document.querySelector('#site-nav');
