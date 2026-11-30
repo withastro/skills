@@ -557,7 +557,7 @@ function verifyCases(skill) {
   console.log(`\n== ${skill}: verifying ${withSolution.length} case(s) with a reference solution`);
   if (withSolution.length === 0) return { ok: true, without };
 
-  const tasksPath = buildTasks(skill, { only: withSolution, group: '_verify' });
+  const tasksPath = buildTasks(skill, { only: withSolution, separateDirFromLiveRun: '_verify' });
   const verifyDir = join(resultsDir, '_verify', skill);
   mkdirSync(verifyDir, { recursive: true });
   const jobName = new Date().toISOString().replace(/[-:]/g, '').replace(/\..*/, '');

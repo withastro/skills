@@ -118,10 +118,8 @@ const TEST_SH = `#!/bin/bash
 node /tests/grader.mjs
 `;
 
-export function buildTasks(skill, { only, group } = {}) {
-  // `group` keeps tasks generated for another purpose (verification) apart
-  // from the ones a live run is using.
-  const skillTasksDir = group ? join(tasksDir, group, skill) : join(tasksDir, skill);
+export function buildTasks(skill, { only, separateDirFromLiveRun } = {}) {
+  const skillTasksDir = separateDirFromLiveRun ? join(tasksDir, separateDirFromLiveRun, skill) : join(tasksDir, skill);
   rmSync(skillTasksDir, { recursive: true, force: true });
   for (const item of loadCases(skill)) {
     if (only && !only.includes(item.id)) continue;
