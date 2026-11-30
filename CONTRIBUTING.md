@@ -80,7 +80,7 @@ The two skills are expected to be reported as similar at medium severity: both a
 
 Each skill has eval cases in `evals/<name>/cases.json`. A case has a prompt, a fixture project from `evals/<name>/fixtures/`, and checks. Every case is run in a fresh container twice, once with the skill installed and once without, and the scores are compared.
 
-Scoring is deterministic. `evals/grader.py` runs inside the container after the agent finishes and reports:
+Scoring is deterministic. `evals/grader.mjs` runs inside the container after the agent finishes and reports:
 
 - `file_checks`: the share of the case's file checks that hold in the edited project;
 - `astro_build`: whether `astro build` succeeds;

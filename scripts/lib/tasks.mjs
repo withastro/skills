@@ -8,7 +8,7 @@
 //     environment/Dockerfile  evals/Dockerfile
 //     environment/project/    the case's fixture
 //     tests/test.sh           runs the grader
-//     tests/grader.py         evals/grader.py
+//     tests/grader.mjs        evals/grader.mjs
 //     tests/case.json         the case, read by the grader
 //     solution/               reference solution, if evals/<skill>/solutions/<case-id>/
 //                             exists. Only Harbor's oracle agent receives it.
@@ -135,7 +135,7 @@ export function hasSolution(skill, id) {
 const TEST_SH = `#!/bin/bash
 # Verifier entry point: grades the project in /app and writes
 # /logs/verifier/reward.json.
-python3 /tests/grader.py
+node /tests/grader.mjs
 `;
 
 // Writes the Harbor tasks for one skill and returns their directory.
@@ -155,7 +155,7 @@ export function buildTasks(skill, { only, group } = {}) {
     cpSync(join(evalsDir, skill, 'fixtures', item.fixture), join(taskDir, 'environment', 'project'), { recursive: true });
     writeFileSync(join(taskDir, 'tests', 'test.sh'), TEST_SH);
     chmodSync(join(taskDir, 'tests', 'test.sh'), 0o755);
-    cpSync(join(evalsDir, 'grader.py'), join(taskDir, 'tests', 'grader.py'));
+    cpSync(join(evalsDir, 'grader.mjs'), join(taskDir, 'tests', 'grader.mjs'));
     writeFileSync(join(taskDir, 'tests', 'case.json'), `${JSON.stringify(item, null, 2)}\n`);
     if (hasSolution(skill, item.id)) {
       cpSync(join(evalsDir, skill, 'solutions', item.id), join(taskDir, 'solution'), { recursive: true });

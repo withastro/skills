@@ -13,7 +13,7 @@ skills/<name>/
   skill-card.md       owner, use, risks, evidence
 evals/
   matrix.json         agent x model x effort matrix for live evals
-  grader.py           deterministic verifier run inside each trial container
+  grader.mjs          deterministic verifier run inside each trial container
   Dockerfile          trial image
   <name>/cases.json   eval cases for a skill
   <name>/fixtures/    small projects the cases start from
