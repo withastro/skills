@@ -494,7 +494,6 @@ function record(skills, entries, summary, text) {
     })),
     not_run: notRun,
   };
-  // Local paths are of no use to a reader of the record.
   const published = structuredClone(summary);
   for (const skill of skills) {
     for (const entry of entries) {
