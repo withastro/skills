@@ -1,0 +1,90 @@
+{
+  "recorded_at": "2026-11-29T00:22:16.687Z",
+  "commit": "43d2ac207dc75472a5a303c49b327364542dd591",
+  "harbor_version": "0.27.0",
+  "attempts": 3,
+  "entries": [
+    {
+      "id": "claude-code-haiku",
+      "agent": "claude-code",
+      "model": "anthropic/claude-haiku-5-5",
+      "effort": "medium",
+      "agent_versions": [
+        "2.1.332"
+      ]
+    },
+    {
+      "id": "claude-code-opus",
+      "agent": "claude-code",
+      "model": "anthropic/claude-opus-5-5",
+      "effort": "high",
+      "agent_versions": [
+        "2.1.332"
+      ]
+    },
+    {
+      "id": "codex-luna",
+      "agent": "codex",
+      "model": "openai/gpt-6-luna",
+      "effort": "medium",
+      "agent_versions": [
+        "0.172.0"
+      ]
+    },
+    {
+      "id": "codex-sol",
+      "agent": "codex",
+      "model": "openai/gpt-6.2-sol",
+      "effort": "high",
+      "agent_versions": [
+        "0.172.0"
+      ]
+    },
+    {
+      "id": "opencode-gemini-hydrogen",
+      "agent": "opencode",
+      "model": "openrouter/google/gemini-4-hydrogen",
+      "effort": null,
+      "agent_versions": [
+        "1.19.6"
+      ]
+    },
+    {
+      "id": "opencode-gemini-neon",
+      "agent": "opencode",
+      "model": "openrouter/google/gemini-4-neon",
+      "effort": null,
+      "agent_versions": [
+        "1.19.6"
+      ]
+    },
+    {
+      "id": "opencode-hy4-flash",
+      "agent": "opencode",
+      "model": "openrouter/tencent/hy4-flash",
+      "effort": null,
+      "agent_versions": [
+        "1.19.6"
+      ]
+    },
+    {
+      "id": "opencode-deepseek-flash",
+      "agent": "opencode",
+      "model": "openrouter/deepseek/deepseek-v4.1-flash-1017",
+      "effort": null,
+      "agent_versions": [
+        "1.19.6"
+      ]
+    },
+    {
+      "id": "opencode-inkling-mini",
+      "agent": "opencode",
+      "model": "openrouter/thinkingmachines/inkling-2-mini",
+      "effort": null,
+      "agent_versions": [
+        "1.19.6"
+      ]
+    }
+  ],
+  "not_run": []
+}
