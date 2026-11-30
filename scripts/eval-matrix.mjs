@@ -1,34 +1,35 @@
 #!/usr/bin/env node
-// Usage:
-//   node scripts/eval-matrix.mjs [options]
-//
-// Options:
-//   --skill <name>       Skill to evaluate (default: every skill with cases)
-//   --only <id,id>       Run only these matrix entry ids
-//   --case <id,id>       Run only these case ids
-//   --max-cases <n>      Run only the first n cases (smoke run; not release evidence)
-//   --attempts <n>       Attempts per case and arm (default: matrix.json `attempts`)
-//   --concurrency <n>    Trials run at once (default: matrix.json `concurrency`)
-//   --arm <with|without> Run only one arm. Use `--arm with` after changing a skill: the
-//                        baseline does not depend on the skill, so earlier baseline
-//                        results are reused in the summary
-//   --check              Validate the datasets and matrix, then exit. No model calls
-//   --verify             Prove the cases with reference solutions: the solution must
-//                        score 1.0 and the untouched fixture must not. No model calls
-//   --dry-run            Generate tasks and validate each job with Harbor. No model calls
-//   --resume             Continue the last run: skip entries that finished, resume the
-//                        interrupted one, start the rest. Finished trials are kept
-//   --summary-only       Skip running; summarise results already in .eval-results/
-//   --strict             Exit 1 when a frontier entry regresses beyond the tolerance
-//   --record             Save the summary to evals/results/<date>-<commit>/ and update the
-//                        README. Only for clean, full runs made at the current commit
-//
-
 import { spawnSync } from 'node:child_process';
 import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { basename, join, relative } from 'node:path';
 import { fail, loadLocalEnv, providerEnv, root } from './lib/env.mjs';
 import { buildTasks, hasSolution, listSkills, loadCases, tasksDir, validateSkill } from './lib/tasks.mjs';
+
+const HELP = `Usage:
+  node scripts/eval-matrix.mjs [options]
+
+Options:
+  --skill <name>       Skill to evaluate (default: every skill with cases)
+  --only <id,id>       Run only these matrix entry ids
+  --case <id,id>       Run only these case ids
+  --max-cases <n>      Run only the first n cases (smoke run; not release evidence)
+  --attempts <n>       Attempts per case and arm (default: matrix.json \`attempts\`)
+  --concurrency <n>    Trials run at once (default: matrix.json \`concurrency\`)
+  --arm <with|without> Run only one arm. Use \`--arm with\` after changing a skill: the
+                       baseline does not depend on the skill, so earlier baseline
+                       results are reused in the summary
+  --check              Validate the datasets and matrix, then exit. No model calls
+  --verify             Prove the cases with reference solutions: the solution must
+                       score 1.0 and the untouched fixture must not. No model calls
+  --dry-run            Generate tasks and validate each job with Harbor. No model calls
+  --resume             Continue the last run: skip entries that finished, resume the
+                       interrupted one, start the rest. Finished trials are kept
+  --summary-only       Skip running; summarise results already in .eval-results/
+  --strict             Exit 1 when a frontier entry regresses beyond the tolerance
+  --record             Save the summary to evals/results/<date>-<commit>/ and update the
+                       README. Only for clean, full runs made at the current commit
+  -h, --help           Show this help
+`;
 
 const resultsDir = join(root, '.eval-results');
 const matrix = JSON.parse(readFileSync(join(root, 'evals', 'matrix.json'), 'utf8'));
@@ -45,7 +46,10 @@ function parseArgs(argv) {
       if (next === undefined) fail(`Missing value for ${arg}`);
       return next;
     };
-    if (arg === '--skill') options.skill = value();
+    if (arg === '--help' || arg === '-h') {
+      process.stdout.write(HELP);
+      process.exit(0);
+    } else if (arg === '--skill') options.skill = value();
     else if (arg === '--only') options.only = list(value());
     else if (arg === '--case') options.cases = list(value());
     else if (arg === '--max-cases') options.maxCases = Number(value());
