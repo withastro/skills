@@ -220,9 +220,6 @@ function jobDirs(skill, entry) {
     .sort();
 }
 
-// Trials for one entry, or undefined when there are none. Runs can cover
-// different cases (--case, --max-cases) and arms (--arm), so each case and arm
-// is taken from the newest job that ran it; older trials of it are ignored.
 function readTrials(skill, entry) {
   const jobs = jobDirs(skill, entry);
   if (jobs.length === 0) return undefined;
@@ -285,9 +282,6 @@ const mean = (values) => {
   return numbers.length > 0 ? numbers.reduce((sum, value) => sum + value, 0) / numbers.length : undefined;
 };
 
-// Per-arm scores for one entry. A metric is averaged over attempts per case,
-// then over the cases that both arms scored, so the arms are compared on the
-// same cases.
 function scoreEntry(skill, entry) {
   const data = readTrials(skill, entry);
   if (!data) return undefined;

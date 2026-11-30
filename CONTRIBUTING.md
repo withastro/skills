@@ -208,6 +208,8 @@ Harbor validates these values; `pnpm eval:dry` reports a wrong effort or agent n
 The summary is printed and written to `.eval-results/summary.md` and `summary.json`.
 
 - **File checks** and **Astro build** show the baseline score, the with-skill score and the difference. They are deterministic and comparable across all rows.
+- Each score is averaged over the attempts of a case, then over the cases that both arms scored, so the arms are always compared on the same cases.
+- When runs cover different cases or arms (`--case`, `--max-cases`, `--arm`), each case and arm comes from the newest job that ran it; older trials of it are ignored.
 - **Trials (errors)**: a trial with an error (a timeout, a provider failure) has no score. Look at the trial's `result.json` before trusting a row with errors.
 - **Input tokens**, **Cost per trial** and **Seconds** show the baseline, the with-skill value and the relative change, compared per case. Lower is better. A skill that changes no score but makes the agent cheaper or faster is still earning its place; one that changes no score and costs more is not.
 - **Skill loaded** is the share of with-skill trials in which the agent loaded the skill, for cases where it should and for cases where it should not. It is read from the agent's recorded tool calls and is a heuristic: confirmed on an OpenCode trajectory, not yet on Claude Code or Codex.
