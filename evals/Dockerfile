@@ -4,7 +4,7 @@
 # Dependencies are installed at build time so trials start from a working
 # project and the verifier can run `astro build` without waiting on a cold
 # install. The project is a git repository so agents can inspect their changes.
-FROM node:22-bookworm
+FROM node:26-trixie
 
 ENV ASTRO_TELEMETRY_DISABLED=1 \
     npm_config_update_notifier=false \
