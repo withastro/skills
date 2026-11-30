@@ -32,6 +32,7 @@ import { buildTasks, hasSolution, listSkills, loadCases, tasksDir, validateSkill
 
 const resultsDir = join(root, '.eval-results');
 const matrix = JSON.parse(readFileSync(join(root, 'evals', 'matrix.json'), 'utf8'));
+const HARBOR_DRY_RUN_STILL_REQUIRES_A_KEY = 'dry-run-placeholder';
 const METRICS = ['file_checks', 'output_checks', 'astro_build', 'reward'];
 
 function parseArgs(argv) {
@@ -177,8 +178,7 @@ function runEntry(skill, entry, tasksPath, options) {
   console.log(`${entry.agent}, ${entry.model}, effort ${entry.effort ?? 'default'}, key ${entry.key}${hasKey ? '' : ' (not set)'}`);
   console.log(`harbor ${args.join(' ')}`);
 
-  // Harbor checks for the provider key even in a dry run, so give it a placeholder then.
-  const key = process.env[entry.key] ?? (options.dryRun ? 'dry-run-placeholder' : '');
+  const key = process.env[entry.key] ?? (options.dryRun ? HARBOR_DRY_RUN_STILL_REQUIRES_A_KEY : '');
   const run = spawnSync('harbor', args, { cwd: root, env: providerEnv({ [entry.key]: key }), stdio: 'inherit' });
   if (run.error) return { status: 'error', reason: run.error.message };
   if (options.dryRun) return { status: run.status === 0 ? 'dry-run ok' : 'dry-run failed' };
