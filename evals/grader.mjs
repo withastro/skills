@@ -20,8 +20,7 @@ function isFile(path) {
   }
 }
 
-// A path that exists literally wins, so file names with glob characters still match.
-function matchingFiles(project, pattern) {
+export function matchingFiles(project, pattern) {
   const matches = existsSync(join(project, pattern)) ? [pattern] : globSync(pattern, { cwd: project });
   return matches
     .map((match) => join(project, match))
@@ -157,4 +156,4 @@ function main() {
   writeFileSync(join(OUTPUT_DIR, 'details.json'), `${JSON.stringify(details, null, 2)}\n`);
 }
 
-main();
+if (import.meta.main) main();

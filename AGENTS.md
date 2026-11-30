@@ -43,6 +43,7 @@ Generated and ignored: `.eval-tasks/` (Harbor tasks), `.eval-results/` (run resu
 
 ```sh
 pnpm validate         # Agent Skills specification
+pnpm test             # grader unit tests
 pnpm eval:check       # eval cases, fixtures and matrix
 pnpm eval:verify      # reference solutions score 1.0, untouched fixtures do not (Docker, no model calls)
 pnpm check:tier1      # SkillEvaluator Tier 1 (needs skillevaluator and gitleaks installed)
@@ -52,4 +53,4 @@ pnpm eval:dry         # generate Harbor tasks and validate each job; no model ca
 
 Each also runs as `mise run <name>`; `mise run check` runs the ones that need no model key.
 
-Run `pnpm validate` and `pnpm eval:check` before finishing a change. Do not run `pnpm eval` or `pnpm check:tier2` unless asked: they call model providers with the maintainer's own keys and cost money. Never commit `.env.local` or print its values.
+Run `pnpm validate`, `pnpm test` and `pnpm eval:check` before finishing a change. Do not run `pnpm eval` or `pnpm check:tier2` unless asked: they call model providers with the maintainer's own keys and cost money. Never commit `.env.local` or print its values.

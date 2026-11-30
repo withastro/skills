@@ -11,6 +11,10 @@ uv = "latest"
 description = "Validate each skill against the Agent Skills specification"
 run = "npm run -s validate"
 
+[tasks.test]
+description = "Unit tests for the eval grader"
+run = "npm run -s test"
+
 [tasks."eval:check"]
 description = "Validate the eval cases, fixtures and model matrix"
 run = "npm run -s eval:check"
@@ -33,7 +37,7 @@ run = "node scripts/dedup.mjs"
 
 [tasks.check]
 description = "All checks that need no model key"
-depends = ["validate", "eval:check", "check:tier1"]
+depends = ["validate", "test", "eval:check", "check:tier1"]
 
 [tasks."eval:dry"]
 description = "Generate the Harbor tasks and validate each job without calling a model"

@@ -16,6 +16,7 @@
     "check:tier1": "for skill in skills/*/; do skillevaluator tier1 \"$skill\" --no-llm -o \"reports/tier1/$(basename \"$skill\")\" || exit 1; done",
     "check:tier2": "node scripts/dedup.mjs",
     "check:harness": "for skill in skills/*/; do skillevaluator harness-check \"$skill\"; done",
+    "test": "node --test 'evals/*.test.mjs'",
     "eval:check": "node scripts/eval-matrix.mjs --check",
     "eval:verify": "node scripts/eval-matrix.mjs --verify",
     "eval:dry": "node scripts/eval-matrix.mjs --dry-run",
