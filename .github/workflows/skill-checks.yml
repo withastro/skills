@@ -9,8 +9,6 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
-  # PR comments or hosted reports: uncomment this, then refresh trusted-caller-blobs.
-  # id-token: write
 jobs:
   skills:
     uses: NVIDIA/SkillEvaluator/.github/workflows/evaluate-skills.yml@c9369a7811bde083b550f2ac488222e8c388d7fd
