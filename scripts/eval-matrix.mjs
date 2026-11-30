@@ -633,10 +633,11 @@ if (entries.length === 0) fail('No matrix entries selected.');
 const statuses = new Map();
 if (!options.summaryOnly) {
   for (const skill of skills) {
-    // A resumed job must find the tasks it was started with, so keep them if present.
-    const existingTasks = join(tasksDir, skill);
+    const tasksTheResumedJobStartedWith = join(tasksDir, skill);
     const tasksPath =
-      options.resume && existsSync(existingTasks) ? existingTasks : buildTasks(skill, { only: selectCases(skill, options) });
+      options.resume && existsSync(tasksTheResumedJobStartedWith)
+        ? tasksTheResumedJobStartedWith
+        : buildTasks(skill, { only: selectCases(skill, options) });
     for (const entry of entries) statuses.set(`${skill}/${entry.id}`, runEntry(skill, entry, tasksPath, options));
   }
 }
