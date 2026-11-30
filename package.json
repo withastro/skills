@@ -9,7 +9,7 @@
     "url": "https://github.com/withastro/skills"
   },
   "engines": {
-    "node": ">=22"
+    "node": ">=26"
   },
   "scripts": {
     "validate": "for skill in skills/*/; do uvx --python 3.13 --from skills-ref agentskills validate \"$skill\" || exit 1; done",

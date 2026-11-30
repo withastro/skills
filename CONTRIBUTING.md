@@ -29,7 +29,7 @@ mise run check   # every check that needs no model key
 
 Without mise, install these yourself:
 
-- Node.js 22 or later.
+- Node.js 26 or later.
 - [uv](https://docs.astral.sh/uv/) for the Python tools.
 - For Tier 1 and Tier 2: `uv tool install --python 3.13 "skillevaluator[all]==1.0.1"` and [Gitleaks](https://github.com/gitleaks/gitleaks).
 - For live evaluations: `uv tool install --python 3.13 harbor==0.27.0` and Docker.
