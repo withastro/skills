@@ -1,16 +1,9 @@
-// Shared helpers for the local evaluation scripts: repository root, loading
-// provider keys from .env.local, and building a child environment with one
-// set of provider settings.
-
 import { existsSync, readFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 export const root = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
 
-// Provider credentials and endpoint settings, cleared from a child environment
-// before the settings for one run are applied. Harbor also reads .env.local
-// itself and picks the key that matches the model's provider.
 const PROVIDER_VARIABLES = [
   'ANTHROPIC_API_KEY',
   'ANTHROPIC_BASE_URL',
@@ -28,7 +21,6 @@ const PROVIDER_VARIABLES = [
   'SKILL_EVAL_EMBEDDING_API_KEY',
 ];
 
-// Loads KEY=value lines from .env.local. Values already in the shell win.
 export function loadLocalEnv() {
   const path = join(root, '.env.local');
   if (!existsSync(path)) return;
@@ -41,7 +33,6 @@ export function loadLocalEnv() {
   }
 }
 
-// The current environment without any provider settings, plus `settings`.
 export function providerEnv(settings) {
   const env = { ...process.env };
   for (const name of PROVIDER_VARIABLES) delete env[name];

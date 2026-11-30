@@ -1,15 +1,4 @@
 #!/usr/bin/env node
-// Live evaluation with Harbor (https://github.com/harbor-framework/harbor).
-//
-// For each skill and each entry of evals/matrix.json (an agent harness, a
-// model and a reasoning effort), every eval case is run in a fresh container
-// twice: once with the skill installed and once without. The deterministic
-// grader scores both, and this script prints the difference.
-//
-// This is a local tool. Each maintainer uses their own provider keys, read
-// from the shell environment or from a gitignored `.env.local` file in the
-// repository root (see `.env.example`). Nothing here runs in CI.
-//
 // Usage:
 //   node scripts/eval-matrix.mjs [options]
 //
@@ -34,8 +23,6 @@
 //   --record             Save the summary to evals/results/<date>-<commit>/ and update the
 //                        README. Only for clean, full runs made at the current commit
 //
-// Entries whose key is not set are skipped and reported as such.
-// Live runs call model providers and cost money; see CONTRIBUTING.md.
 
 import { spawnSync } from 'node:child_process';
 import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
@@ -95,7 +82,6 @@ function validateMatrix() {
   return problems;
 }
 
-// Case ids selected by --case and --max-cases, in dataset order.
 function selectCases(skill, options) {
   let ids = loadCases(skill).map((item) => item.id);
   if (options.cases) {
@@ -112,9 +98,6 @@ function git(...args) {
   return run.status === 0 ? run.stdout.trim() : '';
 }
 
-// The commit the skills, cases and scripts are at, and whether any of them
-// has uncommitted changes. Stored with each job so a recorded result can be
-// tied to exactly what was tested.
 function sourceState() {
   return {
     commit: git('rev-parse', 'HEAD'),
@@ -134,12 +117,10 @@ function agentConfig(entry, skill) {
   };
 }
 
-// Newest Harbor job directory for one entry, or undefined.
 function latestJobDir(skill, entry) {
   return jobDirs(skill, entry).at(-1);
 }
 
-// Whether every trial of a job has finished, with a score or an error.
 function jobFinished(jobDir) {
   const result = readJson(join(jobDir, 'result.json'));
   const stats = result?.stats;
@@ -161,8 +142,6 @@ function runEntry(skill, entry, tasksPath, options) {
     return { status: 'completed', reason: 'kept from the previous run' };
   }
   if (previous) {
-    // Harbor keeps the trials that finished and runs the rest. The job keeps the
-    // attempts, cases and concurrency it was started with.
     const args = ['job', 'resume', '--job-path', relative(root, previous), '--filter-error-type', 'CancelledError'];
     console.log(`\n== ${skill} / ${entry.id}: resuming`);
     console.log(`harbor ${args.join(' ')}`);
@@ -179,7 +158,6 @@ function runEntry(skill, entry, tasksPath, options) {
     jobs_dir: relative(root, entryDir),
     n_attempts: options.attempts ?? matrix.attempts,
     n_concurrent_trials: options.concurrency ?? matrix.concurrency,
-    // The with-skill arm, then the baseline, unless --arm selects one.
     agents: [
       ...(options.arm === 'without' ? [] : [agentConfig(entry, skill)]),
       ...(options.arm === 'with' ? [] : [agentConfig(entry)]),
@@ -215,9 +193,6 @@ function readJson(path) {
   }
 }
 
-// Whether the agent loaded the skill, judged from its recorded tool calls: a
-// call to a skill tool naming the skill, or a read of a file inside the skill
-// directory. Returns undefined when no trajectory was recorded.
 function skillLoaded(trialDir, skill) {
   const trajectory = readJson(join(trialDir, 'agent', 'trajectory.json'));
   if (!trajectory?.steps) return undefined;
@@ -232,7 +207,6 @@ function skillLoaded(trialDir, skill) {
   return false;
 }
 
-// Job directories for one entry, oldest first.
 function jobDirs(skill, entry) {
   const entryDir = join(resultsDir, skill, entry.id);
   if (!existsSync(entryDir)) return [];
@@ -266,7 +240,6 @@ function readTrials(skill, entry) {
       byCaseJob.set(slot, jobDir);
     }
   }
-  // The jobs that still contribute a case, for provenance.
   const used = new Set();
   for (const jobDir of jobs) {
     if ([...byCaseJob.values()].includes(jobDir)) used.add(jobDir);
@@ -337,8 +310,6 @@ function scoreEntry(skill, entry) {
     metrics[metric] = { with_skill: withSkill, without_skill: withoutSkill, delta: withSkill - withoutSkill, cases: shared.length };
   }
 
-  // Cost of a trial in tokens, money and time, compared the same way as the
-  // scores: per case first, then over the cases both arms ran.
   const efficiency = {};
   for (const [name, field] of [['input_tokens', 'inputTokens'], ['cost_usd', 'costUsd'], ['seconds', 'seconds']]) {
     const perCase = (trials) => {
@@ -398,7 +369,6 @@ const formatScore = (metric) => {
   const sign = metric.delta > 0 ? '+' : '';
   return `${metric.without_skill.toFixed(2)} → ${metric.with_skill.toFixed(2)} (${sign}${metric.delta.toFixed(2)})`;
 };
-// Baseline → with skill, and the relative change. Lower is better.
 const formatCost = (pair, format) => {
   if (!pair) return 'n/a';
   const change = pair.change === undefined ? '' : ` (${pair.change > 0 ? '+' : ''}${Math.round(pair.change * 100)}%)`;
@@ -469,9 +439,6 @@ function summarise(skills, entries, statuses) {
   return { text: lines.join('\n'), regressions, summary };
 }
 
-// Saves the summary as a committed record. Refuses unless every result comes
-// from a full run of all cases, started at the current commit with no
-// uncommitted changes, so the record states exactly what was measured.
 function record(skills, entries, summary, text) {
   const state = sourceState();
   const problems = [];
@@ -543,7 +510,6 @@ function record(skills, entries, summary, text) {
   writeFileSync(join(recordDir, 'summary.json'), `${JSON.stringify(published, null, 2)}\n`);
   writeFileSync(join(recordDir, 'run.json'), `${JSON.stringify(run, null, 2)}\n`);
 
-  // README: a compact table between the results markers.
   const lines = [`${heading} Score cells show the score without the skill → with it (0-1). Cost and time show the change the skill makes per trial; negative is cheaper or faster.`, ''];
   lines.push('| Skill | Agent | Model | Effort | File checks | Output checks | Build | Cost per trial | Time per trial | Skill loaded when expected |');
   lines.push('| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |');
@@ -585,9 +551,6 @@ if (options.check) {
   process.exit(0);
 }
 
-// Runs every case that has a reference solution with Harbor's oracle agent
-// (applies the solution) and its no-op agent (changes nothing). A sound case
-// scores 1.0 for the first and less for the second.
 function verifyCases(skill) {
   const selected = selectCases(skill, options);
   const withSolution = selected.filter((id) => hasSolution(skill, id));

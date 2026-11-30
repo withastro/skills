@@ -1,20 +1,4 @@
 #!/usr/bin/env node
-// Tier 2 (NVIDIA SkillEvaluator deduplication), run locally with your own key:
-//   1. repeated or redundant instructions inside each skill, and
-//   2. overlap between the skills in this repository.
-//
-// Tier 2 needs an embeddings model and a chat model. The first key found is
-// used: OPENAI_API_KEY (OpenAI directly), then OPENROUTER_API_KEY (OpenRouter).
-// Anthropic has no embeddings API, so ANTHROPIC_API_KEY alone is not enough.
-// Keys are read from the shell or from .env.local.
-//
-// Only the knowledge skills are checked: those with eval cases in evals/<name>/.
-// A command-only skill such as withastro-skills-feedback is covered by Tier 1
-// alone; name it with --skill to check it anyway.
-//
-// Usage: node scripts/dedup.mjs [--skill <name>] [--dry-run]
-// Reports are written to reports/tier2/.
-
 import { spawnSync } from 'node:child_process';
 import { cpSync, existsSync, mkdtempSync, readdirSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';

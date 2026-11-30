@@ -1,18 +1,3 @@
-// Loads the eval cases in evals/<skill>/cases.json, validates them, and turns
-// them into Harbor task directories under .eval-tasks/ (generated, not
-// committed). One task per case:
-//
-//   .eval-tasks/<skill>/<case-id>/
-//     instruction.md          the case prompt
-//     task.toml               timeouts and resources
-//     environment/Dockerfile  evals/Dockerfile
-//     environment/project/    the case's fixture
-//     tests/test.sh           runs the grader
-//     tests/grader.mjs        evals/grader.mjs
-//     tests/case.json         the case, read by the grader
-//     solution/               reference solution, if evals/<skill>/solutions/<case-id>/
-//                             exists. Only Harbor's oracle agent receives it.
-
 import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync, chmodSync } from 'node:fs';
 import { join } from 'node:path';
 import { root } from './env.mjs';
@@ -42,7 +27,6 @@ export function loadCases(skill) {
   return data.cases;
 }
 
-// Returns a list of problems; empty when the dataset is valid.
 export function validateSkill(skill) {
   const problems = [];
   const report = (message) => problems.push(`${skill}: ${message}`);
@@ -114,8 +98,6 @@ cpus = 2
 memory_mb = 4096
 `;
 
-// Applies a reference solution: removes the paths listed in delete.txt, then
-// copies files/ over the project.
 const SOLVE_SH = `#!/bin/bash
 set -euo pipefail
 if [ -f /solution/delete.txt ]; then
@@ -133,12 +115,9 @@ export function hasSolution(skill, id) {
 }
 
 const TEST_SH = `#!/bin/bash
-# Verifier entry point: grades the project in /app and writes
-# /logs/verifier/reward.json.
 node /tests/grader.mjs
 `;
 
-// Writes the Harbor tasks for one skill and returns their directory.
 export function buildTasks(skill, { only, group } = {}) {
   // `group` keeps tasks generated for another purpose (verification) apart
   // from the ones a live run is using.

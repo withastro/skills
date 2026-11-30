@@ -1,31 +1,3 @@
-// Deterministic verifier for the eval cases.
-//
-// Runs inside the trial container after the agent finishes. Both arms (with
-// and without the skill) are graded by the same checks, so the difference
-// between them is the skill's measured effect.
-//
-// Inputs:
-// - /tests/case.json: the case from evals/<skill>/cases.json.
-// - The project the agent edited, in the container's working directory (/app).
-//
-// Output: /logs/verifier/reward.json with scores from 0 to 1:
-// - `file_checks`: fraction of the case's `file_checks` that hold. Each check
-//   names a file or glob and regular expressions that must or must not match.
-// - `astro_build`: 1 when `astro build` succeeds, 0 when it fails. For cases
-//   with `"build_check": true` or with `output_checks`.
-// - `output_checks`: fraction of the case's `output_checks` that hold in the
-//   build output directory (`dist/`). Same shape as file checks. These catch
-//   mistakes that build without error but produce the wrong site. 0 when the
-//   build fails.
-// - `reward`: the mean of the scores above.
-//
-// A check is `{"path": ..., "exists": false}`, or `{"path": ..., "contains":
-// [...], "not_contains": [...]}`, or `{"any_of": [check, ...]}`, which passes
-// when at least one of its checks does. Expressions are JavaScript regular
-// expressions with the `m` flag.
-//
-// Details of every check are written to /logs/verifier/details.json.
-//
 // Node.js built-ins only: the trial image installs nothing else for the grader.
 
 import { existsSync, globSync, mkdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
@@ -48,7 +20,6 @@ function isFile(path) {
   }
 }
 
-// Files under `project` matching a relative path or glob, skipping build output.
 // A path that exists literally wins, so file names with glob characters still match.
 function matchingFiles(project, pattern) {
   const matches = existsSync(join(project, pattern)) ? [pattern] : globSync(pattern, { cwd: project });
@@ -67,7 +38,6 @@ function readText(path) {
   }
 }
 
-// Evaluates one check against the files under `project`.
 function runFileCheck(project, check) {
   if ('any_of' in check) {
     const reasons = [];
@@ -113,7 +83,6 @@ function gradeFileChecks(project, checks) {
   return { score: passed / checks.length, checks: results };
 }
 
-// Minimal environment for npm and Astro: named variables only.
 function commandEnvironment() {
   const environment = { CI: '1', ASTRO_TELEMETRY_DISABLED: '1' };
   for (const name of ['PATH', 'HOME', 'TMPDIR', 'LANG']) {
@@ -122,7 +91,6 @@ function commandEnvironment() {
   return environment;
 }
 
-// Returns { ok, output }, or null when the command is not installed.
 function runCommand(command, args, cwd, timeout) {
   const completed = spawnSync(command, args, {
     cwd,
@@ -138,7 +106,6 @@ function runCommand(command, args, cwd, timeout) {
   return { ok: completed.status === 0, output };
 }
 
-// Installs dependencies and runs `astro build`. null when it cannot be attempted.
 function gradeBuild(project) {
   if (!isFile(join(project, 'package.json'))) return null;
   // The agent may have added dependencies without installing them. Installing

@@ -1,6 +1,4 @@
 # SPDX-License-Identifier: Apache-2.0
-# NVIDIA SkillEvaluator Tier 1: quality, schema, harness compatibility and
-# security scanning (SkillSpector, Gitleaks, Bandit) for changed skills.
 # Copied from NVIDIA/SkillEvaluator ci/bundles/1.0.1/skill-checks.yml; keep the
 # workflow and image pins together when upgrading.
 name: Skill checks

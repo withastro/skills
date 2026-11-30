@@ -1,12 +1,8 @@
-# Tools and tasks for this repository. Run `mise install` once, then
-# `mise run <task>` (or `mise tasks` to list them).
-
 [tools]
 node = "26"
 pnpm = "12"
 uv = "latest"
 "aqua:gitleaks/gitleaks" = "8.30.1"
-# Harbor runs the live evaluations (scripts/eval-matrix.mjs).
 "pipx:harbor" = { version = "0.27.0", uvx_args = "--python 3.13" }
 # SkillEvaluator for Tier 1 (validation, security) and Tier 2 (deduplication); needs Python 3.12-3.14.
 "pipx:skillevaluator" = { version = "1.0.1", extras = "all", uvx_args = "--python 3.13" }
