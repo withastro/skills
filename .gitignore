@@ -3,7 +3,6 @@ node_modules/
 *.log
 
 reports/
-.eval-runs/
 
 .venv/
 __pycache__/
