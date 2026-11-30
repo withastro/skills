@@ -45,6 +45,13 @@ const allSkills = readdirSync(skillsDir).filter((name) => existsSync(join(skills
 const skills = allSkills.filter((name) => existsSync(join(root, 'evals', name, 'cases.json')));
 if (onlySkill && !allSkills.includes(onlySkill)) fail(`Unknown skill: ${onlySkill}`);
 
+function copyCheckedSkillsIntoOneDirectory() {
+  const directory = mkdtempSync(join(tmpdir(), 'tier2-collection-'));
+  for (const skill of skills) cpSync(join(skillsDir, skill), join(directory, skill), { recursive: true });
+  process.on('exit', () => rmSync(directory, { recursive: true, force: true }));
+  return directory;
+}
+
 const commands = [];
 for (const skill of onlySkill ? [onlySkill] : skills) {
   commands.push({
@@ -53,10 +60,7 @@ for (const skill of onlySkill ? [onlySkill] : skills) {
   });
 }
 if (!onlySkill && skills.length > 1) {
-  // The collection scan takes one directory, so give it only the checked skills.
-  const collection = mkdtempSync(join(tmpdir(), 'tier2-collection-'));
-  for (const skill of skills) cpSync(join(skillsDir, skill), join(collection, skill), { recursive: true });
-  process.on('exit', () => rmSync(collection, { recursive: true, force: true }));
+  const collection = copyCheckedSkillsIntoOneDirectory();
   commands.push({
     title: 'overlap between skills',
     args: ['similarity-check', collection, '-r', 'cli,json,html', '-o', join('reports', 'tier2', 'collection')],
